@@ -48,7 +48,7 @@ public class Main {
                 printAllActors(index);
                 break;
             case "0":
-                System.out.println("Пока!");
+                System.out.println("Выход");
                 return;
             default:
                 System.out.println("Неизвестная команда.");
@@ -61,13 +61,13 @@ public class Main {
         System.out.println("1 - Показать все фильмы");
         System.out.println("2 - Поиск по названию");
         System.out.println("3 - Сортировать всю коллекцию");
-        System.out.println("4 - Фильмы актёра");
-        System.out.println("5 - Фильмы режиссёра");
-        System.out.println("6 - Фильмы за год");
-        System.out.println("7 - Роли актёра в фильмах");
-        System.out.println("8 - Все актёры с ролями");
+        System.out.println("4 - Поиск фильма по имени актера");
+        System.out.println("5 - Поиск фильма по режиссёрю");
+        System.out.println("6 - Поиск фильма по году выпуска");
+        System.out.println("7 - Поиск актера и список его фильмов");
+        System.out.println("8 - Список всех актеров из всех фильмов и их роли");
         System.out.println("0 - Выход");
-        System.out.print("Ваш выбор: ");
+        System.out.print("Укажите ваш выбор: ");
     }
 
     private static String ask(String prompt) {
