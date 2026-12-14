@@ -28,6 +28,10 @@ public class Movie {
         return director;
     }
 
+    public String getDirectorName() {
+        return director == null ? "" : director.getFullName();
+    }
+
     public List<Actor> getCast() {
         return cast == null ? Collections.<Actor>emptyList() : Collections.unmodifiableList(cast);
     }
@@ -38,7 +42,7 @@ public class Movie {
         for (Actor actor :getCast()){
             actors.add (actor.toString());
         }
-        return getName() + " (" + year + ") " + getDescription() + " \n  Режиссер: " + director
+        return getName() + " (" + year + ") " + getDescription() + " \n  Режиссер: " + getDirectorName()
         + "\n  В ролях: " + (actors.isEmpty() ? "-" : String.join(", " , actors));
     }
 }
