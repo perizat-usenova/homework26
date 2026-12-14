@@ -14,6 +14,6 @@ public class Actor {
 
     @Override
     public String toString() {
-        return getFullName() + getClass();
+        return getFullName() + "( " + getRole() + ") ";
     }
 }
