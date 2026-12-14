@@ -57,7 +57,7 @@ public class Main {
     }
 
     private static void printMenu() {
-        System.out.println("===== Коллекция фильмов =====");
+        System.out.println("------- Коллекция фильмов -------");
         System.out.println("1 - Показать все фильмы");
         System.out.println("2 - Поиск по названию");
         System.out.println("3 - Сортировать всю коллекцию");
@@ -87,9 +87,9 @@ public class Main {
     }
 
     private static void searchByName(MovieCollection collection) {
-        String mode = ask("1 - полное совпадение, 2 - частичное: ");
+        String mode = ask("1 - По полному названию, 2 - По частичному названию: ");
         MovieSearch strategy = mode.equals("1") ? new MovieExactNameSearch() : new MoviePartialNameSearch();
-        String query = ask("Название: ");
+        String query = ask("Название фильма: ");
         printMovies(collection.search(strategy, query));
     }
 
@@ -99,12 +99,11 @@ public class Main {
             System.out.println("Сортировка отменена.");
             return;
         }
-        // Основная коллекция не меняется, печатаем отсортированную копию
         printMovies(collection.sorted(comparator));
     }
 
     private static void moviesByYear(MovieIndex index) {
-        String text = ask("Год выпуска: ");
+        String text = ask("Год выпуска фильма: ");
         try {
             printAndOfferSort(index.moviesByYear(Integer.parseInt(text)));
         } catch (NumberFormatException e) {
@@ -144,7 +143,8 @@ public class Main {
     }
 
     private static Comparator<Movie> askComparator() {
-        String field = ask("Сортировать по: 1 - году, 2 - названию, 3 - режиссёру: ");
+        String field = ask("Сортировать по: 1 - По году выпуска фильма, 2 - по названию фильма" +
+                ", 3 - По режиссёру фильма: ");
         Comparator<Movie> comparator;
         switch (field) {
             case "1":
@@ -159,7 +159,7 @@ public class Main {
             default:
                 return null;
         }
-        String direction = ask("1 - по возрастанию, 2 - по убыванию: ");
+        String direction = ask("1 - По возрастанию, 2 - По убыванию: ");
         return direction.equals("2") ? comparator.reversed() : comparator;
     }
 }
